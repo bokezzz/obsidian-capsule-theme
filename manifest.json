@@ -1,7 +1,7 @@
 {
-  "name": "Pure Capsule",
-  "version": "1.5.0",
-  "minAppVersion": "1.6.0",
-  "author": "bokezzz",
-  "authorUrl": "https://github.com/bokezzz"
+    "name":  "Pure Capsule",
+    "version":  "1.5.1",
+    "minAppVersion":  "1.6.0",
+    "author":  "bokezzz",
+    "authorUrl":  "https://github.com/bokezzz"
 }
