@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Pure Capsule — Minimalist Centered Capsule & Tree-Rail Theme for Obsidian
    Unified pure canvas (zero background blobs/glows), true window-centered
    prose, edge-hover Apple sheet drawer on the left, frameless floating TOC
@@ -1533,3 +1533,459 @@ settings:
     type: class-toggle
     default: false
 */
+
+/* ==========================================================================
+   Pure Capsule — Liquid Glass Settings Modal Redesign (Light & Dark)
+   ========================================================================== */
+@keyframes pc-settings-modal-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.968);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-container.mod-dim .modal-bg {
+  background-color: rgba(15, 16, 20, 0.24) !important;
+  backdrop-filter: blur(8px) saturate(135%);
+  -webkit-backdrop-filter: blur(8px) saturate(135%);
+}
+
+body.theme-dark .modal-container.mod-dim .modal-bg {
+  background-color: rgba(0, 0, 0, 0.48) !important;
+}
+
+.modal.mod-settings {
+  width: min(980px, 90vw) !important;
+  max-width: 980px !important;
+  height: min(740px, 86vh) !important;
+  max-height: 86vh !important;
+  padding: 0 !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(0, 0, 0, 0.085) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(252, 252, 254, 0.94) 0%,
+    rgba(247, 247, 250, 0.92) 100%
+  ) !important;
+  backdrop-filter: blur(30px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(190%) !important;
+  box-shadow:
+    0 28px 72px -14px rgba(0, 0, 0, 0.22),
+    0 8px 24px -6px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+  overflow: hidden !important;
+  animation: pc-settings-modal-in 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.theme-dark .modal.mod-settings {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(36, 36, 42, 0.94) 0%,
+    rgba(26, 26, 31, 0.93) 100%
+  ) !important;
+  box-shadow:
+    0 32px 80px -14px rgba(0, 0, 0, 0.68),
+    0 8px 26px -6px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Circular Frosted Close Button */
+.modal.mod-settings .modal-close-button {
+  top: 14px !important;
+  right: 14px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--text-muted) !important;
+  background-color: rgba(0, 0, 0, 0.045) !important;
+  transition: background-color 150ms ease, color 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  z-index: 10;
+}
+
+body.theme-dark .modal.mod-settings .modal-close-button {
+  background-color: rgba(255, 255, 255, 0.075) !important;
+}
+
+.modal.mod-settings .modal-close-button:hover {
+  background-color: rgba(225, 68, 58, 0.12) !important;
+  color: #c93b32 !important;
+  transform: rotate(90deg);
+}
+
+body.theme-dark .modal.mod-settings .modal-close-button:hover {
+  background-color: rgba(255, 105, 97, 0.18) !important;
+  color: #ff8a82 !important;
+}
+
+.modal.mod-settings .modal-content.vertical-tabs-container {
+  height: 100% !important;
+  background: transparent !important;
+}
+
+/* Left macOS-Style Navigation Sidebar */
+.modal.mod-settings .vertical-tab-header {
+  flex: 0 0 232px !important;
+  width: 232px !important;
+  padding: 18px 12px 24px 12px !important;
+  background-color: rgba(242, 242, 247, 0.72) !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+body.theme-dark .modal.mod-settings .vertical-tab-header {
+  background-color: rgba(22, 22, 26, 0.68) !important;
+  border-right-color: rgba(255, 255, 255, 0.075) !important;
+}
+
+.modal.mod-settings .vertical-tab-header-group {
+  padding: 0 0 12px 0 !important;
+}
+
+.modal.mod-settings .vertical-tab-header-group-title {
+  padding: 6px 12px 5px 12px !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+  color: var(--text-faint) !important;
+}
+
+.modal.mod-settings .vertical-tab-nav-item {
+  position: relative;
+  margin: 1.5px 0 !important;
+  padding: 7.5px 12px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 480 !important;
+  color: var(--text-muted) !important;
+  background: transparent !important;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 160ms ease !important;
+}
+
+.modal.mod-settings .vertical-tab-nav-item:hover {
+  background-color: rgba(0, 0, 0, 0.045) !important;
+  color: var(--text-normal) !important;
+}
+
+body.theme-dark .modal.mod-settings .vertical-tab-nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.modal.mod-settings .vertical-tab-nav-item.is-active {
+  background-color: #ffffff !important;
+  color: var(--text-normal) !important;
+  font-weight: 600 !important;
+  box-shadow:
+    0 2px 8px -2px rgba(0, 0, 0, 0.08),
+    0 0 0 0.5px rgba(0, 0, 0, 0.06) !important;
+}
+
+body.theme-dark .modal.mod-settings .vertical-tab-nav-item.is-active {
+  background-color: rgba(255, 255, 255, 0.11) !important;
+  color: #f5f5f7 !important;
+  box-shadow:
+    0 2px 10px -2px rgba(0, 0, 0, 0.36),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+.modal.mod-settings .vertical-tab-nav-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 14px;
+  border-radius: 999px;
+  background-color: var(--gpt-rail-dot, #d97757);
+}
+
+/* Right Content Canvas */
+.modal.mod-settings .vertical-tab-content-container {
+  background: transparent !important;
+}
+
+.modal.mod-settings .vertical-tab-content {
+  padding: 28px 34px 44px 34px !important;
+  background: transparent !important;
+}
+
+/* Section Headings */
+.modal.mod-settings .vertical-tab-content h1,
+.modal.mod-settings .vertical-tab-content h2,
+.modal.mod-settings .vertical-tab-content h3,
+.modal.mod-settings .setting-item.setting-item-heading {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 16px 4px 8px 4px !important;
+  margin: 4px 0 4px 0 !important;
+}
+
+.modal.mod-settings .vertical-tab-content > h1:first-child,
+.modal.mod-settings .vertical-tab-content > h2:first-child,
+.modal.mod-settings .vertical-tab-content > h3:first-child,
+.modal.mod-settings .vertical-tab-content > .setting-item.setting-item-heading:first-child {
+  padding-top: 2px !important;
+  margin-top: 0 !important;
+}
+
+.modal.mod-settings .setting-item.setting-item-heading .setting-item-name,
+.modal.mod-settings .vertical-tab-content h2,
+.modal.mod-settings .vertical-tab-content h3 {
+  font-size: 14.5px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.01em;
+  color: var(--text-normal) !important;
+}
+
+/* Individual Setting Row Cards */
+.modal.mod-settings .setting-item:not(.setting-item-heading) {
+  padding: 13px 16px !important;
+  margin-bottom: 8px !important;
+  border-radius: 14px !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.065) !important;
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 160ms ease !important;
+}
+
+body.theme-dark .modal.mod-settings .setting-item:not(.setting-item-heading) {
+  border-color: rgba(255, 255, 255, 0.075) !important;
+  background-color: rgba(255, 255, 255, 0.042) !important;
+  box-shadow: none !important;
+}
+
+.modal.mod-settings .setting-item:not(.setting-item-heading):hover {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(0, 0, 0, 0.11) !important;
+  box-shadow: 0 3px 10px -3px rgba(0, 0, 0, 0.06) !important;
+}
+
+body.theme-dark .modal.mod-settings .setting-item:not(.setting-item-heading):hover {
+  background-color: rgba(255, 255, 255, 0.068) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.modal.mod-settings .setting-item-name {
+  font-size: 13.5px !important;
+  font-weight: 560 !important;
+  color: var(--text-normal) !important;
+}
+
+.modal.mod-settings .setting-item-description {
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+  color: var(--text-muted) !important;
+  padding-top: 3px !important;
+}
+
+/* Apple iOS / macOS Spring Toggle Switch */
+.modal.mod-settings .checkbox-container {
+  width: 40px !important;
+  height: 23px !important;
+  border-radius: 999px !important;
+  background-color: rgba(120, 120, 128, 0.24) !important;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06) !important;
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+body.theme-dark .modal.mod-settings .checkbox-container {
+  background-color: rgba(120, 120, 128, 0.36) !important;
+}
+
+.modal.mod-settings .checkbox-container.is-enabled {
+  background-color: #34c759 !important;
+}
+
+body.theme-dark .modal.mod-settings .checkbox-container.is-enabled {
+  background-color: #30d158 !important;
+}
+
+.modal.mod-settings .checkbox-container::after {
+  width: 19px !important;
+  height: 19px !important;
+  margin: 2px 0 0 0 !important;
+  border-radius: 999px !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.20), 0 0.5px 1px rgba(0, 0, 0, 0.10) !important;
+  transform: translate3d(2px, 0, 0) !important;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 160ms ease !important;
+}
+
+.modal.mod-settings .checkbox-container.is-enabled::after {
+  transform: translate3d(19px, 0, 0) !important;
+}
+
+.modal.mod-settings .checkbox-container:active::after {
+  width: 22px !important;
+}
+
+.modal.mod-settings .checkbox-container.is-enabled:active::after {
+  transform: translate3d(16px, 0, 0) !important;
+}
+
+/* Inputs, Search Bars & Textareas */
+.modal.mod-settings input[type="text"],
+.modal.mod-settings input[type="password"],
+.modal.mod-settings input[type="search"],
+.modal.mod-settings input[type="number"],
+.modal.mod-settings textarea,
+.modal.mod-settings select.dropdown {
+  border-radius: 10px !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.11) !important;
+  background-color: rgba(244, 244, 247, 0.85) !important;
+  color: var(--text-normal) !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 160ms ease !important;
+}
+
+body.theme-dark .modal.mod-settings input[type="text"],
+body.theme-dark .modal.mod-settings input[type="password"],
+body.theme-dark .modal.mod-settings input[type="search"],
+body.theme-dark .modal.mod-settings input[type="number"],
+body.theme-dark .modal.mod-settings textarea,
+body.theme-dark .modal.mod-settings select.dropdown {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  background-color: rgba(255, 255, 255, 0.065) !important;
+}
+
+.modal.mod-settings input[type="text"]:focus,
+.modal.mod-settings input[type="password"]:focus,
+.modal.mod-settings input[type="search"]:focus,
+.modal.mod-settings input[type="number"]:focus,
+.modal.mod-settings textarea:focus,
+.modal.mod-settings select.dropdown:focus {
+  border-color: rgba(43, 138, 156, 0.55) !important;
+  background-color: var(--background-primary) !important;
+  box-shadow: 0 0 0 3px rgba(43, 138, 156, 0.12) !important;
+}
+
+/* Capsule Buttons */
+.modal.mod-settings button:not(.clickable-icon):not(.pc-model-trigger):not(.modal-close-button) {
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  height: auto !important;
+  min-height: 30px !important;
+  font-size: 12.5px !important;
+  font-weight: 540 !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.10) !important;
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  color: var(--text-normal) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 130ms ease !important;
+}
+
+body.theme-dark .modal.mod-settings button:not(.clickable-icon):not(.pc-model-trigger):not(.modal-close-button) {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  color: #f5f5f7 !important;
+  box-shadow: none !important;
+}
+
+.modal.mod-settings button:not(.clickable-icon):not(.pc-model-trigger):not(.modal-close-button):hover {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.theme-dark .modal.mod-settings button:not(.clickable-icon):not(.pc-model-trigger):not(.modal-close-button):hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.modal.mod-settings button:not(.clickable-icon):not(.pc-model-trigger):not(.modal-close-button):active {
+  transform: scale(0.96);
+}
+
+.modal.mod-settings button.mod-cta {
+  background-color: #1c1c1e !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+.modal.mod-settings button.mod-cta:hover {
+  background-color: #323236 !important;
+}
+
+body.theme-dark .modal.mod-settings button.mod-cta {
+  background-color: #f5f5f7 !important;
+  color: #111113 !important;
+}
+
+body.theme-dark .modal.mod-settings button.mod-cta:hover {
+  background-color: #e2e2e7 !important;
+}
+
+.modal.mod-settings button.mod-warning {
+  background-color: rgba(225, 68, 58, 0.12) !important;
+  color: #c93b32 !important;
+  border-color: rgba(225, 68, 58, 0.25) !important;
+}
+
+body.theme-dark .modal.mod-settings button.mod-warning {
+  background-color: rgba(255, 105, 97, 0.18) !important;
+  color: #ff8a82 !important;
+  border-color: rgba(255, 105, 97, 0.30) !important;
+}
+
+/* Range Sliders */
+.modal.mod-settings input[type="range"].slider {
+  height: 5px !important;
+  border-radius: 999px !important;
+  background-color: rgba(120, 120, 128, 0.22) !important;
+}
+
+.modal.mod-settings input[type="range"].slider::-webkit-slider-thumb {
+  width: 17px !important;
+  height: 17px !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+  transition: transform 140ms ease !important;
+}
+
+.modal.mod-settings input[type="range"].slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Hotkey Pills & Community Cards */
+.modal.mod-settings .setting-hotkey {
+  border-radius: 8px !important;
+  padding: 3px 8px !important;
+  font-size: 11.5px !important;
+  background-color: rgba(0, 0, 0, 0.055) !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+body.theme-dark .modal.mod-settings .setting-hotkey {
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+.modal.mod-settings .community-item {
+  border-radius: 14px !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.07) !important;
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  transition: transform 150ms ease, box-shadow 160ms ease, border-color 150ms ease !important;
+}
+
+.modal.mod-settings .community-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.10) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+body.theme-dark .modal.mod-settings .community-item {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.045) !important;
+}
+
