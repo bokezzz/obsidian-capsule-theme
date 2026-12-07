@@ -1558,40 +1558,59 @@ body.theme-dark .modal-container.mod-dim .modal-bg {
   background-color: rgba(0, 0, 0, 0.48) !important;
 }
 
-.modal.mod-settings {
+/* Embedded modal settings (legacy Obsidian): rounded floating Liquid Glass window */
+body:not(.is-popout-window) .modal-container.mod-dim .modal.mod-settings {
   width: min(980px, 90vw) !important;
   max-width: 980px !important;
   height: min(740px, 86vh) !important;
   max-height: 86vh !important;
-  padding: 0 !important;
   border-radius: 22px !important;
   border: 1px solid rgba(0, 0, 0, 0.085) !important;
-  background: linear-gradient(
-    180deg,
-    rgba(252, 252, 254, 0.94) 0%,
-    rgba(247, 247, 250, 0.92) 100%
-  ) !important;
-  backdrop-filter: blur(30px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(190%) !important;
   box-shadow:
     0 28px 72px -14px rgba(0, 0, 0, 0.22),
     0 8px 24px -6px rgba(0, 0, 0, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
-  overflow: hidden !important;
   animation: pc-settings-modal-in 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-body.theme-dark .modal.mod-settings {
+body.theme-dark:not(.is-popout-window) .modal-container.mod-dim .modal.mod-settings {
   border-color: rgba(255, 255, 255, 0.12) !important;
-  background: linear-gradient(
-    180deg,
-    rgba(36, 36, 42, 0.94) 0%,
-    rgba(26, 26, 31, 0.93) 100%
-  ) !important;
   box-shadow:
     0 32px 80px -14px rgba(0, 0, 0, 0.68),
     0 8px 26px -6px rgba(0, 0, 0, 0.42),
     inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Native surface styling for BOTH embedded modal and Obsidian 1.15+ popout settings window */
+.modal.mod-settings {
+  padding: 0 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(252, 252, 254, 0.96) 0%,
+    rgba(247, 247, 250, 0.96) 100%
+  ) !important;
+  overflow: hidden !important;
+}
+
+body.theme-dark .modal.mod-settings {
+  background: linear-gradient(
+    180deg,
+    rgba(36, 36, 42, 0.96) 0%,
+    rgba(26, 26, 31, 0.96) 100%
+  ) !important;
+}
+
+/* Popout settings window (Obsidian 1.15+): fill 100% edge-to-edge with zero outer gap */
+body.is-popout-window .modal.mod-settings,
+.modal-container:not(.mod-dim) .modal.mod-settings {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
 }
 
 /* Circular Frosted Close Button */
@@ -1823,7 +1842,7 @@ body.theme-dark .modal.mod-settings .checkbox-container.is-enabled {
 }
 
 .modal.mod-settings .checkbox-container.is-enabled::after {
-  transform: translate3d(19px, 0, 0) !important;
+  transform: translate3d(18.5px, 0, 0) !important;
 }
 
 .modal.mod-settings .checkbox-container:active::after {
