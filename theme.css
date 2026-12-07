@@ -1613,6 +1613,98 @@ body.is-popout-window .modal.mod-settings,
   animation: none !important;
 }
 
+/* Redesigned Popout Window Titlebar (Pure Capsule Centered Pill + Soft Controls) */
+body.is-popout-window .titlebar {
+  height: 40px !important;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 248, 251, 0.94) 0%,
+    rgba(244, 244, 248, 0.90) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.065) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+body.theme-dark.is-popout-window .titlebar {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 30, 35, 0.94) 0%,
+    rgba(25, 25, 30, 0.92) 100%
+  ) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.075) !important;
+}
+
+body.is-popout-window .titlebar-inner {
+  height: 40px !important;
+  align-items: center !important;
+}
+
+body.is-popout-window .titlebar-text {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto !important;
+  margin: 0 auto !important;
+  height: 26px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em;
+  color: var(--text-normal) !important;
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.065) !important;
+  box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.theme-dark.is-popout-window .titlebar-text {
+  background-color: rgba(255, 255, 255, 0.085) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.is-popout-window .titlebar-button-container.mod-right {
+  right: 8px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  gap: 4px !important;
+  align-items: center !important;
+}
+
+body.is-popout-window .titlebar-button {
+  width: 28px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--text-muted) !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+
+body.is-popout-window .titlebar-button:hover {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  color: var(--text-normal) !important;
+}
+
+body.theme-dark.is-popout-window .titlebar-button:hover {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+body.is-popout-window .titlebar-button.mod-close:hover {
+  background-color: rgba(225, 68, 58, 0.14) !important;
+  color: #c93b32 !important;
+}
+
+body.theme-dark.is-popout-window .titlebar-button.mod-close:hover {
+  background-color: rgba(255, 105, 97, 0.20) !important;
+  color: #ff8a82 !important;
+}
+
 /* Circular Frosted Close Button */
 .modal.mod-settings .modal-close-button {
   top: 14px !important;
@@ -1765,32 +1857,78 @@ body.theme-dark .modal.mod-settings .vertical-tab-nav-item.is-active {
   color: var(--text-normal) !important;
 }
 
-/* Individual Setting Row Cards */
+/* macOS Sequoia Continuous Grouped Inset Cards */
 .modal.mod-settings .setting-item:not(.setting-item-heading) {
-  padding: 13px 16px !important;
-  margin-bottom: 8px !important;
-  border-radius: 14px !important;
-  border: 0.5px solid rgba(0, 0, 0, 0.065) !important;
-  background-color: rgba(255, 255, 255, 0.78) !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025) !important;
-  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 160ms ease !important;
+  position: relative;
+  padding: 14px 18px !important;
+  margin-bottom: 12px !important;
+  border-radius: 16px !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.068) !important;
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.025) !important;
+  transition: background-color 140ms ease !important;
 }
 
 body.theme-dark .modal.mod-settings .setting-item:not(.setting-item-heading) {
-  border-color: rgba(255, 255, 255, 0.075) !important;
-  background-color: rgba(255, 255, 255, 0.042) !important;
+  border-color: rgba(255, 255, 255, 0.078) !important;
+  background-color: rgba(255, 255, 255, 0.045) !important;
   box-shadow: none !important;
 }
 
+/* Merge consecutive setting rows into one seamless Apple grouped card */
+.modal.mod-settings .setting-item:not(.setting-item-heading):has(+ .setting-item:not(.setting-item-heading)) {
+  margin-bottom: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.modal.mod-settings .setting-item:not(.setting-item-heading) + .setting-item:not(.setting-item-heading) {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-top: none !important;
+}
+
+/* Inset hairline divider between rows inside a grouped card */
+.modal.mod-settings .setting-item:not(.setting-item-heading) + .setting-item:not(.setting-item-heading)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 0.5px;
+  background-color: rgba(0, 0, 0, 0.075);
+  pointer-events: none;
+}
+
+body.theme-dark .modal.mod-settings .setting-item:not(.setting-item-heading) + .setting-item:not(.setting-item-heading)::before {
+  background-color: rgba(255, 255, 255, 0.085);
+}
+
 .modal.mod-settings .setting-item:not(.setting-item-heading):hover {
-  background-color: rgba(255, 255, 255, 0.96) !important;
-  border-color: rgba(0, 0, 0, 0.11) !important;
-  box-shadow: 0 3px 10px -3px rgba(0, 0, 0, 0.06) !important;
+  background-color: rgba(255, 255, 255, 0.98) !important;
 }
 
 body.theme-dark .modal.mod-settings .setting-item:not(.setting-item-heading):hover {
   background-color: rgba(255, 255, 255, 0.068) !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Refined thin hover scrollbars inside Settings sidebar & content */
+.modal.mod-settings .vertical-tab-header::-webkit-scrollbar,
+.modal.mod-settings .vertical-tab-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.modal.mod-settings .vertical-tab-header::-webkit-scrollbar-thumb,
+.modal.mod-settings .vertical-tab-content::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.14);
+}
+
+body.theme-dark .modal.mod-settings .vertical-tab-header::-webkit-scrollbar-thumb,
+body.theme-dark .modal.mod-settings .vertical-tab-content::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.16);
 }
 
 .modal.mod-settings .setting-item-name {
