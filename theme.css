@@ -1613,29 +1613,55 @@ body.is-popout-window .modal.mod-settings,
   animation: none !important;
 }
 
-/* Clean Unified Popout Window Titlebar (Zero Height/Offset Shift) */
+/* Seamless Split-Aligned Popout Titlebar (Zero Windows Bar Feel) */
 body.is-popout-window .titlebar {
-  background-color: rgba(244, 244, 248, 0.96) !important;
-  border-bottom: 0.5px solid rgba(0, 0, 0, 0.065) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(242, 242, 247, 0.92) 0px,
+    rgba(242, 242, 247, 0.92) 231.5px,
+    rgba(0, 0, 0, 0.06) 231.5px,
+    rgba(0, 0, 0, 0.06) 232.5px,
+    rgba(251, 251, 253, 0.96) 232.5px,
+    rgba(251, 251, 253, 0.96) 100%
+  ) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
 }
 
 body.theme-dark.is-popout-window .titlebar {
-  background-color: rgba(24, 24, 29, 0.96) !important;
-  border-bottom-color: rgba(255, 255, 255, 0.075) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 22, 26, 0.94) 0px,
+    rgba(22, 22, 26, 0.94) 231.5px,
+    rgba(255, 255, 255, 0.075) 231.5px,
+    rgba(255, 255, 255, 0.075) 232.5px,
+    rgba(34, 34, 40, 0.96) 232.5px,
+    rgba(34, 34, 40, 0.96) 100%
+  ) !important;
+  border-bottom: none !important;
 }
 
 body.is-popout-window .titlebar-inner {
   background: transparent !important;
 }
 
+/* Hide distracting default app icon on top-left so sidebar looks pure macOS */
+body.is-popout-window .titlebar-button-container.mod-left,
+body.is-popout-window .titlebar .workspace-window-icon {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 body.is-popout-window .titlebar-text {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  font-size: 12.5px !important;
-  font-weight: 560 !important;
-  letter-spacing: -0.005em;
-  color: var(--text-muted) !important;
+  padding-left: 232px !important;
+  font-size: 12px !important;
+  font-weight: 540 !important;
+  letter-spacing: 0.01em;
+  color: var(--text-faint) !important;
+  opacity: 0.82;
 }
 
 body.is-popout-window .titlebar-button-container.mod-right {
@@ -1644,31 +1670,37 @@ body.is-popout-window .titlebar-button-container.mod-right {
   align-items: center !important;
   height: 100% !important;
   top: 0 !important;
-  right: 4px !important;
+  right: 8px !important;
   transform: none !important;
-  gap: 2px !important;
+  gap: 4px !important;
 }
 
 body.is-popout-window .titlebar-button {
-  width: 30px !important;
+  width: 24px !important;
   height: 24px !important;
   padding: 0 !important;
-  border-radius: 7px !important;
+  border-radius: 999px !important;
   background: transparent !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   color: var(--text-muted) !important;
-  transition: background-color 140ms ease, color 140ms ease !important;
+  opacity: 0.72;
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease, transform 140ms ease !important;
 }
 
 body.is-popout-window .titlebar-button:hover {
+  opacity: 1;
   background-color: rgba(0, 0, 0, 0.065) !important;
   color: var(--text-normal) !important;
 }
 
+body.is-popout-window .titlebar-button:active {
+  transform: scale(0.9);
+}
+
 body.theme-dark.is-popout-window .titlebar-button:hover {
-  background-color: rgba(255, 255, 255, 0.10) !important;
+  background-color: rgba(255, 255, 255, 0.11) !important;
 }
 
 body.is-popout-window .titlebar-button.mod-close:hover {
@@ -1679,6 +1711,58 @@ body.is-popout-window .titlebar-button.mod-close:hover {
 body.theme-dark.is-popout-window .titlebar-button.mod-close:hover {
   background-color: rgba(255, 105, 97, 0.20) !important;
   color: #ff8a82 !important;
+}
+
+/* Smooth Tab-Switch Spring Animations */
+@keyframes pc-settings-tab-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pc-settings-pill-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scaleY(0.28);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-50%) scaleY(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) scaleY(1);
+  }
+}
+
+.modal.mod-settings .vertical-tab-content > * {
+  animation: pc-settings-tab-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal.mod-settings .vertical-tab-content > *:nth-child(2) { animation-delay: 16ms; }
+.modal.mod-settings .vertical-tab-content > *:nth-child(3) { animation-delay: 32ms; }
+.modal.mod-settings .vertical-tab-content > *:nth-child(4) { animation-delay: 46ms; }
+.modal.mod-settings .vertical-tab-content > *:nth-child(5) { animation-delay: 58ms; }
+.modal.mod-settings .vertical-tab-content > *:nth-child(6) { animation-delay: 68ms; }
+
+.modal.mod-settings .vertical-tab-nav-item:active {
+  transform: scale(0.98);
+}
+
+.modal.mod-settings .vertical-tab-nav-item.is-active::before {
+  animation: pc-settings-pill-pop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal.mod-settings .vertical-tab-content > *,
+  .modal.mod-settings .vertical-tab-nav-item.is-active::before {
+    animation: none !important;
+  }
 }
 
 /* Circular Frosted Close Button */
